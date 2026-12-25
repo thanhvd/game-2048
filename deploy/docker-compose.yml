@@ -1,0 +1,17 @@
+name: game-2048
+
+services:
+  game-2048:
+    image: nginx:alpine
+    container_name: game-2048
+    restart: unless-stopped
+    volumes:
+      - ./www:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./headers.conf:/etc/nginx/snippets/headers.conf:ro
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    external: true

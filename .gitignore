@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Served site (built by scripts/deploy.sh)
+deploy/www/
